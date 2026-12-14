@@ -18,6 +18,14 @@ The board piggybacks behind the chlorinator's display board. It reads the four f
 
 Built on a **Wemos D1 Mini Pro** (ESP8266).
 
+**Schematic:** [docs/Chlorinator_Monitor_v2.1_Schematic.pdf](docs/Chlorinator_Monitor_v2.1_Schematic.pdf) (Rev 2.1). It shows the monitor board and how it connects to the Calimar display board.
+
+- The four fault signals are taken from the Calimar display board's indicator LEDs through connector T1, each through a diode.
+- The cell current signal comes in on J1 and is rectified and filtered before the A0 input.
+- The alarm output drives relay RLY1 through transistor Q1. The relay contacts are on J1 (ALARM 1 and ALARM 2) for an external blinker. A green LED shows normal operation.
+- The DS18B20 water temperature sensor plugs into J2, a 3.5 mm jack.
+- The board is powered from the display board's +5 V.
+
 | Function | Pin | GPIO |
 |---|---|---|
 | Cell current (analog) | A0 | ADC0 |
@@ -25,11 +33,11 @@ Built on a **Wemos D1 Mini Pro** (ESP8266).
 | Test jumper | D1 | GPIO5 |
 | DS18B20 temperature sensor | D2 | GPIO4 |
 | Setup button | D3 | GPIO0 |
-| Alarm / relay output | D4 | GPIO2 |
+| Alarm relay and green "Normal" LED | D4 | GPIO2 |
 | Low Salt input | D5 | GPIO14 |
 | High Salt input | D6 | GPIO12 |
 | Check Cell input | D7 | GPIO13 |
-| Status LED | D8 | GPIO15 |
+| Blue "Setup" LED | D8 | GPIO15 |
 
 The fault inputs are active low. On the ESP8266, GPIO0 and GPIO2 must be pulled up and GPIO15 pulled down at power-up, with 2k to 10k resistors.
 
