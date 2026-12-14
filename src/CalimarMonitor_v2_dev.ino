@@ -11,7 +11,6 @@
      (c) Didier Juges, 2022-2024
 
      This version piggy backs behind the display board.
-     Schematic: C:\Users\didie\Sync\!House Shared\47 Magnolia\Calimar Pool Chlorinator\Chlorinator Monitor\Calimar Monitor v2.sch
 
     ThinkSpeak related code from:
     https://docs.arduino.cc/tutorials/generic/WiFi101ThingSpeakDataUploader/
